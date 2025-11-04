@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment-06</title>
+    <!-- Daisy UI and Tailwind CSS integration -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+    <!-- Style CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Nav Area -->
+    <div class="bg-[#15803D]">
+        <div class="navbar w-11/12 mx-auto shadow-sm">
+            <div class="navbar-start">
+                <div class="dropdown">
+                    <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h8m-8 6h16" />
+                        </svg>
+                    </div>
+                    <ul tabindex="-1"
+                        class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Gallery</a></li>
+                        <li><a href="#">Plant a Tree</a></li>
+                    </ul>
+                </div>
+                <a href="#" class="text-xl text-white">Green Earth</a>
+            </div>
+            <div class="navbar-center hidden text-white lg:flex">
+                <ul class="menu menu-horizontal px-1">
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Gallery</a></li>
+                    <li><a href="#">Plant a Tree</a></li>
+                </ul>
+            </div>
+            <div class="navbar-end">
+                <button class="btn bg-[#facc15] text-[#15803D] rounded-3xl">Plant a Tree</button>
+            </div>
+        </div>
+    </div>
+    <!-- Hero Section -->
+    <section class="flex justify-between bg-[#cff0dc]">
+        <div>
+            <img src="./assets/hero-leaf1.png" alt="">
+        </div>
+        <div class="text-center flex items-center">
+            <div class="space-y-4">
+                <h1 class="text-2xl md:text-5xl text-[#1F2937] font-bold">Plant a Tree, Grow a Future</h1>
+                <p class="text-sm md:text-lg">Join our mission to plant 1 million trees and make the Earth greener for
+                    future
+                    generations.</p>
+                <a href="#" class="btn bg-[#facc15] text-[#15803D] rounded-3xl">Get Involved</a>
+            </div>
+        </div>
+        <div>
+            <img src="./assets/hero-leaf2.png" alt="">
+        </div>
+    </section>
+    <!-- Products Section -->
+    <section class="bg-[#f0fdf4] py-20">
+        <h2 class="text-3xl font-semibold mb-8 text-center">Plant a Tree Today</h2>
+        <!-- Loading Spinner -->
+        <div id="spinner" class="flex justify-center items-center py-10 hidden">
+            <span class="justify-center loading loading-dots loading-xl"></span>
+        </div>
+        <!-- Plants Area -->
+        <div class="block md:flex w-11/12 mx-auto gap-4">
+            <!-- Left Sidebar Categories Area -->
+            <div class="w-11/12 md:w-1/5 mx-auto">
+                <h2 class="text-lg mb-5 font-semibold text-emerald-950 ">Categories</h2>
+                <button id="all-tree-btn" onclick="loadAllPlants()"
+                    class="text-[#15803D] mb-4 p-2 w-full text-left category-btn">All
+                    Trees</button>
+                <div id="categories" class="space-y-4">
+
+                </div>
+            </div>
+            <!-- Middle Part Trees by Categories -->
+            <div class="w-11/12 md:w-3/5 mx-auto">
+                <div id="match-plant" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                </div>
+            </div>
+            <!-- Right Sidebar Cart Area -->
+            <div id="cart" class="w-11/12 md:w-1/5 mx-auto bg-white p-2">
+                <h2 class="text-lg mb-5 font-semibold text-emerald-950 ">Your Cart</h2>
+                <div id="cart-list">
+
+                </div>
+                <h2 class="text-sm mb-5 font-semibold text-emerald-950 ">Total: ৳ ‍<span id="total-price">0</span></h2>
+            </div>
+        </div>
+    </section>
+    <!-- About Section -->
+    <section class="bg-[#f0fdf4] pb-20">
+        <h2 class="text-3xl text-center font-semibold mb-10">About the Campaign</h2>
+        <div class="w-11/12 md:w-3/5 mx-auto">
+            <div class="hero-content flex-col md:flex-row gap-8">
+                <div>
+                    <img src="./assets/about.png" class="max-w-sm rounded-lg shadow-2xl" />
+                </div>
+                <div>
+                    <p class="py-6">
+                        Green Earth is a global tree plantation initiative dedicated to fighting climate change. Since
+                        our start, we’ve planted over 500,000 trees worldwide. By joining our campaign, you help restore
+                        forests, create habitats for wildlife, and combat global warming.
+                    </p>
+                    <ul class="list-disc list-inside space-y-1 text-gray-700">
+                        <li>Restoration of natural habitats</li>
+                        <li>Improvement of air quality</li>
+                        <li>Support for local communities</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Activities Section -->
+    <section class="bg-[#cff0dc] text-center py-14">
+        <h2 class="text-3xl font-semibold mb-6">Our Impact</h2>
+        <div class="w-10/12 md:w-11/12 mx-auto flex flex-col md:flex-row justify-between gap-8">
+            <div class="bg-white py-6 rounded-xl space-y-4 basis-1/3 transition-transform duration-300 hover:scale-110">
+                <h3 class="text-3xl text-[#15803D] font-semibold">500K+</h3>
+                <p>Trees Planted</p>
+            </div>
+            <div class="bg-white py-6 rounded-xl space-y-4 basis-1/3 transition-transform duration-300 hover:scale-110">
+                <h3 class="text-3xl text-[#15803D] font-semibold">120+</h3>
+                <p>Communities Involved</p>
+            </div>
+            <div class="bg-white py-6 rounded-xl space-y-4 basis-1/3 transition-transform duration-300 hover:scale-110">
+                <h3 class="text-3xl text-[#15803D] font-semibold">30+</h3>
+                <p>Countries Reached</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="bg-[#166534] py-14">
+        <h2 class="text-3xl font-semibold mb-8 text-center text-white">Plant a Tree Today</h2>
+        <div class="flex justify-center items-center">
+            <div class="w-full max-w-xl shrink-0 shadow-2xl">
+                <form class="card-body bg-[#15803D] rounded-xl">
+                    <fieldset class="fieldset">
+                        <input type="email" class="input w-full" placeholder="Email" />
+                        <input type="password" class="input w-full" placeholder="Password" />
+                        <input type="text" class="input w-full" placeholder="Number Of Trees" list="trees" />
+                        <datalist id="trees">
+                            <option value="1"></option>
+                            <option value="2"></option>
+                            <option value="3"></option>
+                            <option value="4"></option>
+                            <option value="5"></option>
+                        </datalist>
+                        <button class="btn bg-[#facc15] text-[#15803D] rounded-3xl mt-4">Donate Now</button>
+                    </fieldset>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Open the modal using ID.showModal() method -->
+    <dialog id="tree_modal" class="modal modal-bottom sm:modal-middle">
+        <div class="modal-box">
+            <div id="modal-container"></div>
+            <div class="modal-action">
+                <form method="dialog">
+                    <!--  close the modal -->
+                    <button class="btn">Close</button>
+                </form>
+            </div>
+        </div>
+    </dialog>
+    <!-- Footer -->
+    <footer class="bg-[#14532D] py-4 text-center text-white">
+        <p>&copy; 2025 Green Earth. All Rights Reserved.</p>
+    </footer>
+    <script src="function.js" defer></script>
+</body>
+
+</html>
